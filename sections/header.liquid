@@ -20,7 +20,8 @@
         <a href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
           {%- if settings.logo != blank -%}
             {%- assign logo_alt = settings.logo.alt | default: shop.name -%}
-            {{ settings.logo | image_url: width: 600 | image_tag: class: 'header__logo-img--default', widths: '150, 300, 450, 600', sizes: 'var(--logo-width)', alt: logo_alt, loading: 'eager', fetchpriority: 'high' }}
+            {%- assign logo_sizes = settings.logo_width | append: 'px' -%}
+            {{ settings.logo | image_url: width: 600 | image_tag: class: 'header__logo-img--default', widths: '150, 300, 450, 600', sizes: logo_sizes, alt: logo_alt, loading: 'eager', fetchpriority: 'high' }}
             {%- if section.settings.logo_inverse != blank -%}
               {{ section.settings.logo_inverse | image_url: width: 600 | image_tag: class: 'header__logo-img--inverse', widths: '150, 300, 450, 600', alt: logo_alt }}
             {%- endif -%}

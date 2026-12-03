@@ -1,8 +1,8 @@
 {%- assign s = section.settings -%}
-<section class="section{% if s.style == 'surface' %} section--surface{% endif %} js-recommendations"
-  data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ s.limit }}&intent={{ s.intent }}"
-  aria-labelledby="{{ section.id }}-title">
+<div class="js-recommendations"
+  data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ s.limit }}&intent={{ s.intent }}">
   {%- if recommendations.performed? and recommendations.products_count > 0 -%}
+   <section class="section{% if s.style == 'surface' %} section--surface{% endif %}" aria-labelledby="{{ section.id }}-title">
     <div class="container">
       <div class="section-head">
         <div>
@@ -16,8 +16,9 @@
         {%- endfor -%}
       </ul>
     </div>
+   </section>
   {%- endif -%}
-</section>
+</div>
 
 {% schema %}
 {

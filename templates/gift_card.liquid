@@ -1,11 +1,16 @@
 {%- layout none -%}
+{%- liquid
+  assign gc_value = gift_card.initial_value | money
+  assign gc_balance = gift_card.balance | money
+  assign gc_expiry = gift_card.expires_on | date: '%B %d, %Y'
+-%}
 <!doctype html>
 <html lang="{{ request.locale.iso_code }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="robots" content="noindex">
-    <title>{{ 'gift_card.title' | t: value: gift_card.initial_value | money }} &ndash; {{ shop.name }}</title>
+    <title>{{ 'gift_card.title' | t: value: gc_value }} &ndash; {{ shop.name }}</title>
     {{ 'ice.css' | asset_url | stylesheet_tag }}
     <style>
       :root{--font-heading:Helvetica,Arial,sans-serif;--font-body:Helvetica,Arial,sans-serif;--heading-scale:1;--heading-transform:none;--c-ice:{{ settings.color_ice }};--c-ice-rgb:159,221,245;--c-ice-deep:{{ settings.color_ice_deep }};--c-midnight:{{ settings.color_midnight }};--c-midnight-rgb:7,10,16;--c-silver:{{ settings.color_silver }};--c-bg:#fff;--c-surface:#f3f7fa;--c-text:#0b0f17;--c-text-rgb:11,15,23;--radius:18px;--radius-btn:999px;--frost-blur:18px;--page-width:1440px}
@@ -17,17 +22,17 @@
     <main class="password ice-gradient">
       <div class="password__card frost frost--dark">
         <span class="wordmark" style="font-size:3.2rem">{{ shop.name }}</span>
-        <h1 class="h2" style="margin-top:2rem">{{ 'gift_card.title' | t: value: gift_card.initial_value | money }}</h1>
+        <h1 class="h2" style="margin-top:2rem">{{ 'gift_card.title' | t: value: gc_value }}</h1>
         {%- if gift_card.enabled == false or gift_card.expired -%}
           <p class="form-message form-message--error">{{ 'gift_card.expired' | t }}</p>
         {%- endif -%}
         {%- if gift_card.balance != gift_card.initial_value -%}
-          <p>{{ 'gift_card.remaining' | t: balance: gift_card.balance | money }}</p>
+          <p>{{ 'gift_card.remaining' | t: balance: gc_balance }}</p>
         {%- endif -%}
         <p style="opacity:.75">{{ 'gift_card.code' | t }}</p>
         <p style="font-size:2.4rem;letter-spacing:.2em;font-weight:700" id="GiftCardCode">{{ gift_card.code | format_code }}</p>
         <div id="QrCode" data-identifier="{{ gift_card.qr_identifier }}" style="display:flex;justify-content:center;margin:2rem 0;background:#fff;padding:1.6rem;border-radius:12px;width:max-content;margin-inline:auto"></div>
-        {%- if gift_card.expires_on -%}<p style="font-size:1.3rem;opacity:.7">{{ 'gift_card.expires_on' | t: date: gift_card.expires_on | date: '%B %d, %Y' }}</p>{%- endif -%}
+        {%- if gift_card.expires_on -%}<p style="font-size:1.3rem;opacity:.7">{{ 'gift_card.expires_on' | t: date: gc_expiry }}</p>{%- endif -%}
         <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2.4rem">
           <a href="{{ shop.url }}" class="btn btn--light">{{ 'gift_card.shop' | t }}</a>
           <button type="button" class="btn btn--ghost" onclick="window.print()">{{ 'gift_card.print' | t }}</button>

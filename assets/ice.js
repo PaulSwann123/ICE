@@ -118,6 +118,8 @@
         let t;
         d.addEventListener('mouseenter', () => { clearTimeout(t); d.open = true; });
         d.addEventListener('mouseleave', () => { t = setTimeout(() => (d.open = false), 160); });
+        // A mouse click on an already hover-opened menu should not close it (keyboard Enter still toggles)
+        $('summary', d).addEventListener('click', (e) => { if (e.detail > 0 && d.open) e.preventDefault(); });
       }
     });
     document.addEventListener('click', (e) => details.forEach((d) => !d.contains(e.target) && (d.open = false)));
@@ -179,7 +181,8 @@
     const input = $('input', btn.closest('[data-qty]'));
     const min = input.min !== '' ? parseInt(input.min, 10) : 0;
     const max = input.max ? parseInt(input.max, 10) : Infinity;
-    const next = Math.min(max, Math.max(min, (parseInt(input.value, 10) || 0) + parseInt(btn.dataset.qtyChange, 10)));
+    const step = parseInt(input.step, 10) || 1;
+    const next = Math.min(max, Math.max(min, (parseInt(input.value, 10) || 0) + parseInt(btn.dataset.qtyChange, 10) * step));
     if (next === parseInt(input.value, 10)) return;
     input.value = next;
     input.dispatchEvent(new Event('change', { bubbles: true }));
@@ -341,7 +344,15 @@
           if (!fresh) { window.location.href = url; return; }
           // Preserve open state of filter groups
           const openState = $$('.js-facets details', container).map((d) => d.open);
+          const openDrawerId = activeDrawer && container.contains(activeDrawer) ? activeDrawer.id : null;
           container.innerHTML = fresh.innerHTML;
+          if (openDrawerId) {
+            const d = document.getElementById(openDrawerId);
+            activeDrawer = d;
+            d.classList.add('is-open');
+            const panel = $('.drawer__panel', d);
+            if (panel) { panel.style.transition = 'none'; requestAnimationFrame(() => (panel.style.transition = '')); }
+          }
           $$('.js-facets details', container).forEach((d, i) => { if (openState[i] !== undefined) d.open = openState[i]; });
           initReveal(container);
           if (push) history.pushState({ facets: url }, '', url);
@@ -408,7 +419,10 @@
   });
 
   /* ---------------- Theme editor support ---------------- */
-  document.addEventListener('shopify:section:load', (e) => { initReveal(e.target); initAnnouncement(); initRecommendations(); });
+  document.addEventListener('shopify:section:load', (e) => {
+    initReveal(e.target); initAnnouncement(); initRecommendations();
+    if ($('.js-header', e.target)) { initHeader(); initPredictive(); }
+  });
   document.addEventListener('shopify:block:select', (e) => {
     const msg = e.target.closest('.announcement__msg');
     if (msg) { $$('.announcement__msg', msg.parentElement).forEach((m) => m.classList.toggle('is-active', m === msg)); }

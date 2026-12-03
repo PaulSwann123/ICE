@@ -4,7 +4,7 @@
     <div class="iwt{% if s.reverse %} iwt--reverse{% endif %}">
       <div class="iwt__media js-reveal">
         {%- if s.image != blank -%}
-          {{ s.image | image_url: width: 1600 | image_tag: widths: '500, 800, 1100, 1400, 1600', sizes: '(min-width: 750px) 50vw, 100vw', loading: 'lazy', alt: s.image.alt | escape }}
+          {{ s.image | image_url: width: 1600 | image_tag: widths: '500, 800, 1100, 1400, 1600', sizes: '(min-width: 750px) 50vw, 100vw', loading: 'lazy', alt: s.image.alt }}
         {%- else -%}
           {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
         {%- endif -%}
@@ -13,7 +13,7 @@
         {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
         {%- if s.heading != blank -%}<h2>{{ s.heading }}</h2>{%- endif -%}
         {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
-        {%- if s.button_label != blank -%}<a href="{{ s.button_link | default: routes.root_url }}" class="btn{% if s.style == 'dark' %} btn--light{% endif %}">{{ s.button_label }}</a>{%- endif -%}
+        {%- if s.button_label != blank -%}<a href="{{ s.button_link | default: pages.about.url | default: routes.root_url }}" class="btn{% if s.style == 'dark' %} btn--light{% endif %}">{{ s.button_label }}</a>{%- endif -%}
       </div>
     </div>
   </div>

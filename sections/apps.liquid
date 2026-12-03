@@ -1,8 +1,10 @@
-<div class="container section--tight">
-  {%- for block in section.blocks -%}
-    {% render block %}
-  {%- endfor -%}
-</div>
+{%- if section.blocks.size > 0 -%}
+  <div class="container section--tight">
+    {%- for block in section.blocks -%}
+      {% render block %}
+    {%- endfor -%}
+  </div>
+{%- endif -%}
 
 {% schema %}
 {

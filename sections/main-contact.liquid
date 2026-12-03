@@ -21,7 +21,7 @@
     <div>
       {%- form 'contact', id: 'ContactForm' -%}
         {%- if form.posted_successfully? -%}
-          <p class="form-message form-message--success" role="status" tabindex="-1" autofocus>{{ 'contact.success' | t }}</p>
+          <p class="form-message form-message--success" role="status">{{ 'contact.success' | t }}</p>
         {%- elsif form.errors -%}
           <div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>
         {%- endif -%}

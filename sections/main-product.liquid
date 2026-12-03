@@ -32,13 +32,13 @@
                         assign priority = 'high'
                       endif
                     -%}
-                    <a href="{{ media | image_url: width: 2400 }}" class="gallery__zoom" data-zoom style="display:contents" aria-label="{{ 'products.product.zoom' | t }}">
+                    <a href="{{ media | image_url: width: 2400 }}" class="gallery__zoom" data-zoom aria-label="{{ 'products.product.zoom' | t }}">
                       {{ media | image_url: width: 1800 | image_tag:
                         widths: '450, 650, 900, 1100, 1400, 1800',
                         sizes: '(min-width: 990px) 55vw, 100vw',
                         loading: loading,
                         fetchpriority: priority,
-                        alt: media.alt | default: product.title | escape
+                        alt: media.alt | default: product.title
                       }}
                     </a>
                   {%- when 'external_video' -%}
@@ -95,7 +95,7 @@
 
           {%- when 'price' -%}
             <div {{ block.shopify_attributes }}>
-              <div data-product-price>{% render 'price', product: product, variant: current_variant, show_save: block.settings.show_save %}</div>
+              <div data-product-price data-show-save="{{ block.settings.show_save }}">{% render 'price', product: product, variant: current_variant, show_save: block.settings.show_save %}</div>
               {%- if cart.taxes_included or shop.shipping_policy.body != blank -%}
                 <p class="product__tax">
                   {%- if cart.taxes_included -%}{{ 'products.product.taxes_included' | t }} {% endif -%}
@@ -185,7 +185,8 @@
                     <div class="qty qty--lg" data-qty>
                       <button type="button" data-qty-change="-1" aria-label="{{ 'products.product.decrease' | t }}">{% render 'icon', name: 'minus' %}</button>
                       <label class="visually-hidden" for="Quantity-{{ section.id }}">{{ 'products.product.quantity' | t }}</label>
-                      <input type="number" id="Quantity-{{ section.id }}" name="quantity" value="1" min="1" inputmode="numeric"
+                      <input type="number" id="Quantity-{{ section.id }}" name="quantity" inputmode="numeric"
+                        value="{{ current_variant.quantity_rule.min | default: 1 }}" min="{{ current_variant.quantity_rule.min | default: 1 }}" step="{{ current_variant.quantity_rule.increment | default: 1 }}"
                         {%- if current_variant.quantity_rule.max %} max="{{ current_variant.quantity_rule.max }}"{% endif %}>
                       <button type="button" data-qty-change="1" aria-label="{{ 'products.product.increase' | t }}">{% render 'icon', name: 'plus' %}</button>
                     </div>

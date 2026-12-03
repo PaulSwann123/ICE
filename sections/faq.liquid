@@ -6,7 +6,7 @@
         {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
         <h2 id="{{ section.id }}-title">{{ s.heading }}</h2>
         {%- if s.text != blank -%}<div class="rte subtle">{{ s.text }}</div>{%- endif -%}
-        {%- if s.button_label != blank -%}<a class="btn btn--ghost" style="margin-top:2.4rem" href="{{ s.button_link | default: '/pages/contact' }}">{{ s.button_label }}</a>{%- endif -%}
+        {%- if s.button_label != blank -%}<a class="btn btn--ghost" style="margin-top:2.4rem" href="{{ s.button_link | default: pages.contact.url | default: routes.root_url }}">{{ s.button_label }}</a>{%- endif -%}
       </div>
       <div class="accordion js-reveal" style="--delay:.1s">
         {%- for block in section.blocks -%}

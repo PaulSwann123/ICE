@@ -29,7 +29,8 @@
   {%- endif -%}
   <span class="price__current">
     {%- if is_product_level and product.price_varies and card -%}
-      {{- 'products.product.price_from' | t: price: price | money -}}
+      {%- assign price_money = price | money -%}
+      {{- 'products.product.price_from' | t: price: price_money -}}
     {%- else -%}
       {{- price | money -}}
     {%- endif -%}

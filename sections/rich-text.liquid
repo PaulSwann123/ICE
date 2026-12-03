@@ -8,7 +8,7 @@
         {%- when 'text' -%}<div class="rte subtle" style="font-size:1.75rem" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
         {%- when 'button' -%}
           <div style="margin-top:3.2rem" {{ block.shopify_attributes }}>
-            <a class="btn{% if block.settings.ghost %} btn--ghost{% endif %}" href="{{ block.settings.link | default: routes.root_url }}">{{ block.settings.label }}</a>
+            <a class="btn{% if block.settings.ghost %} btn--ghost{% endif %}" href="{{ block.settings.link | default: pages.contact.url | default: routes.root_url }}">{{ block.settings.label }}</a>
           </div>
       {%- endcase -%}
     {%- endfor -%}

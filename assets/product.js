@@ -89,8 +89,7 @@
     const addBtn = $('[data-add-button]', root);
     const addLabel = $('[data-add-label]', root);
     const priceWrap = $('[data-product-price]', root);
-    const showSave = priceWrap ? !!$('.price__save', priceWrap) || priceWrap.dataset.showSave === 'true' : false;
-    if (priceWrap && $('.price__save', priceWrap)) priceWrap.dataset.showSave = 'true';
+    const showSave = priceWrap ? priceWrap.dataset.showSave === 'true' : false;
     const stickyPrice = $('[data-sticky-price]', root);
     const stickyBtn = $('[data-sticky-add]', root);
     const inv = $('[data-inventory]', root);
@@ -114,7 +113,7 @@
         html += `<s class="price__compare">${money(v.compare_at_price)}</s>`;
         if (showSave) {
           const pct = Math.round(((v.compare_at_price - v.price) * 100) / v.compare_at_price);
-          html += `<span class="price__save">−${pct}%</span>`;
+          html += `<span class="price__save">${(strings.savePercent || 'Save [percent]%').replace('[percent]', pct)}</span>`;
         }
       }
       if (v.unit_price && v.unit_price_measurement) {
@@ -168,7 +167,7 @@
         inv.textContent = level === 'out' ? strings.soldOut : level === 'low' ? (strings.lowStock || '').replace('[count]', qty) : strings.inStock;
       }
 
-      if (variant.featured_media) {
+      if (variant.featured_media && slides && getComputedStyle(slides).display !== 'grid') {
         const idx = slideEls.findIndex((s) => s.dataset.mediaId === String(variant.featured_media.id));
         if (idx > -1) goTo(idx);
       }

@@ -16,7 +16,7 @@
 
     <title>
       {{ page_title }}
-      {%- if current_tags %} &ndash; {{ 'general.tagged_with' | t: tags: current_tags | join: ', ' }}{% endif -%}
+      {%- if current_tags %} &ndash; {%- assign tags_joined = current_tags | join: ', ' -%}{{ 'general.tagged_with' | t: tags: tags_joined }}{% endif -%}
       {%- if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif -%}
       {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
     </title>
@@ -98,7 +98,8 @@
           cartError: {{ 'cart.error' | t | json }},
           inStock: {{ 'products.product.in_stock' | t | json }},
           lowStock: {{ 'products.product.low_stock_js' | t | json }},
-          linkCopied: {{ 'general.link_copied' | t | json }}
+          linkCopied: {{ 'general.link_copied' | t | json }},
+          savePercent: {{ 'products.product.save_percent' | t: percent: '[percent]' | json }}
         }
       };
     </script>
@@ -107,7 +108,7 @@
     {{ content_for_header }}
   </head>
 
-  <body class="template-{{ template.name | handle }}{% if settings.enable_reveal %} has-reveal{% endif %}{% if settings.enable_frost %} has-frost{% endif %}">
+  <body class="template-{{ template.name | handle }}{% if settings.enable_reveal %} has-reveal{% endif %}{% if settings.enable_frost %} has-frost{% endif %}{% if request.design_mode %} shopify-design-mode{% endif %}">
     <a class="skip-link" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
 
     {% sections 'header-group' %}

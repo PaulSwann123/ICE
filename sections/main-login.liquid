@@ -35,7 +35,10 @@
             <p class="form-message form-message--success" role="status">{{ 'customer.recover.success' | t }}</p>
             <script>document.getElementById('LoginPanel').hidden=true;document.getElementById('RecoverPanel').hidden=false;</script>
           {%- endif -%}
-          {%- if form.errors -%}<div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+          {%- if form.errors -%}
+            <div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>
+            <script>document.getElementById('LoginPanel').hidden=true;document.getElementById('RecoverPanel').hidden=false;</script>
+          {%- endif -%}
           <div class="field">
             <label for="RecoverEmail">{{ 'customer.email' | t }}</label>
             <input class="input" type="email" id="RecoverEmail" name="email" autocomplete="email" required>

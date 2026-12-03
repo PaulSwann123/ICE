@@ -2,7 +2,7 @@
   <p class="eyebrow"><a href="{{ routes.account_url }}">{{ 'customer.account.title' | t }}</a></p>
   <h1>{{ 'customer.order.title' | t: name: order.name }}</h1>
   <p class="subtle">{{ order.created_at | time_tag: format: 'date_at_time' }}</p>
-  {%- if order.cancelled -%}<p class="form-message form-message--error">{{ 'customer.order.cancelled' | t: date: order.cancelled_at | date: '%B %d, %Y' }}</p>{%- endif -%}
+  {%- if order.cancelled -%}<p class="form-message form-message--error">{%- assign cancelled_date = order.cancelled_at | date: '%B %d, %Y' -%}{{ 'customer.order.cancelled' | t: date: cancelled_date }}</p>{%- endif -%}
 </div>
 <div class="container" style="padding-bottom:clamp(6rem,8vw,10rem)">
   <div class="account-grid">
@@ -14,7 +14,7 @@
             <tr>
               <td data-label="{{ 'customer.order.product' | t }}">
                 {{ line.title | link_to: line.product.url }}
-                {%- if line.fulfillment -%}<div class="subtle" style="font-size:1.3rem">{{ 'customer.order.fulfilled' | t: date: line.fulfillment.created_at | date: '%b %d, %Y' }}{% if line.fulfillment.tracking_url %} · <a href="{{ line.fulfillment.tracking_url }}">{{ 'customer.order.track' | t }}</a>{% endif %}</div>{%- endif -%}
+                {%- if line.fulfillment -%}<div class="subtle" style="font-size:1.3rem">{%- assign fulfilled_date = line.fulfillment.created_at | date: '%b %d, %Y' -%}{{ 'customer.order.fulfilled' | t: date: fulfilled_date }}{% if line.fulfillment.tracking_url %} · <a href="{{ line.fulfillment.tracking_url }}">{{ 'customer.order.track' | t }}</a>{% endif %}</div>{%- endif -%}
               </td>
               <td data-label="{{ 'customer.order.price' | t }}">{{ line.final_price | money }}</td>
               <td data-label="{{ 'customer.order.quantity' | t }}">{{ line.quantity }}</td>

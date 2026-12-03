@@ -7,7 +7,7 @@
   <div class="collection-hero{% if s.show_image and collection.image %} collection-hero--image{% endif %}">
     {%- if s.show_image and collection.image -%}
       <div class="collection-hero__media">
-        {{ collection.image | image_url: width: 2000 | image_tag: widths: '750, 1100, 1500, 2000', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: collection.image.alt | default: collection.title | escape }}
+        {{ collection.image | image_url: width: 2000 | image_tag: widths: '750, 1100, 1500, 2000', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: collection.image.alt | default: collection.title }}
       </div>
     {%- endif -%}
     <div class="container">

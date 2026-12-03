@@ -1,0 +1,47 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "menu-shop": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "main-menu"
+          }
+        },
+        "menu-help": {
+          "type": "menu",
+          "settings": {
+            "heading": "Help",
+            "menu": "footer"
+          }
+        },
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "Stay in the cold",
+            "text": "<p>New drops and stories, sent occasionally. Unsubscribe anytime.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "menu-shop",
+        "menu-help",
+        "newsletter"
+      ],
+      "settings": {
+        "show_social": true,
+        "show_payment": true,
+        "show_localization": true,
+        "show_giant": true,
+        "giant_text": "ICE"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

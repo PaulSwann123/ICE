@@ -1,0 +1,112 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "show_vendor": true
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "rating": {
+          "type": "rating",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_save": true
+          }
+        },
+        "variants": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "buttons",
+            "swatches": true
+          }
+        },
+        "inventory": {
+          "type": "inventory",
+          "settings": {
+            "threshold": 5
+          }
+        },
+        "buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_quantity": true,
+            "show_dynamic_checkout": true
+          }
+        },
+        "delivery": {
+          "type": "delivery",
+          "settings": {
+            "shipping_title": "Delivery",
+            "shipping_text": "<p>Delivery options and costs are shown at checkout. <a href=\"/policies/shipping-policy\">Shipping policy</a></p>",
+            "returns_title": "Returns",
+            "returns_text": "<p>Read our <a href=\"/policies/refund-policy\">returns policy</a> before you buy.</p>"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "tab-details": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Materials & care",
+            "content": "<p>[Placeholder] Add materials and care instructions, or link a page.</p>",
+            "open": false
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "rating",
+        "price",
+        "variants",
+        "inventory",
+        "buy",
+        "delivery",
+        "description",
+        "tab-details",
+        "share"
+      ],
+      "settings": {
+        "gallery_layout": "slider",
+        "media_ratio": "portrait",
+        "media_fit": "cover",
+        "sticky_atc": true
+      }
+    },
+    "reviews-app": {
+      "type": "apps",
+      "settings": {}
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "eyebrow": "Complete the look",
+        "heading": "You may also like",
+        "intent": "related",
+        "limit": 4,
+        "style": "none"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "reviews-app",
+    "recommendations"
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "overlay": 35,
+        "show_crystals": true,
+        "height": "full",
+        "alignment": "left",
+        "vertical": "flex-end",
+        "eyebrow": "New season",
+        "heading": "Clarity, crystallised.",
+        "text": "<p>Premium essentials engineered with precision. Replace this text with your own headline message.</p>",
+        "button_label": "Shop now",
+        "button_link": "shopify://collections/all",
+        "button_label_2": "Explore collections",
+        "show_scroll": true
+      }
+    },
+    "promises": {
+      "type": "multicolumn",
+      "blocks": {
+        "p1": {
+          "type": "column",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "Payments processed by Shopify Checkout."
+          }
+        },
+        "p2": {
+          "type": "column",
+          "settings": {
+            "icon": "truck",
+            "title": "Tracked delivery",
+            "text": "Edit this to describe your shipping."
+          }
+        },
+        "p3": {
+          "type": "column",
+          "settings": {
+            "icon": "return",
+            "title": "Simple returns",
+            "text": "Edit this to summarise your returns policy."
+          }
+        },
+        "p4": {
+          "type": "column",
+          "settings": {
+            "icon": "chat",
+            "title": "Real support",
+            "text": "Edit this with your support hours."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "compact": true,
+        "style": "surface"
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Featured",
+        "heading": "The edit",
+        "collection": "all",
+        "limit": 8,
+        "layout": "grid",
+        "columns": "4",
+        "style": "none",
+        "show_view_all": true
+      }
+    },
+    "collections": {
+      "type": "collection-list",
+      "blocks": {
+        "c1": {
+          "type": "collection",
+          "settings": {}
+        },
+        "c2": {
+          "type": "collection",
+          "settings": {}
+        },
+        "c3": {
+          "type": "collection",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "eyebrow": "Collections",
+        "heading": "Shop by collection",
+        "ratio": "3/4",
+        "style": "none",
+        "show_view_all": true
+      }
+    },
+    "bestsellers": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Most loved",
+        "heading": "Bestsellers",
+        "collection": "all",
+        "limit": 10,
+        "layout": "slider",
+        "columns": "4",
+        "style": "surface",
+        "show_view_all": true
+      }
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": {
+        "eyebrow": "The ICE standard",
+        "heading": "Designed in silence. Built with precision.",
+        "text": "<p>Tell your story here. Share what makes your products different \u2014 materials, process and the people behind them.</p>",
+        "button_label": "About ICE",
+        "reverse": false,
+        "style": "dark"
+      }
+    },
+    "new-arrivals": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Just landed",
+        "heading": "New arrivals",
+        "collection": "all",
+        "limit": 4,
+        "layout": "grid",
+        "columns": "4",
+        "style": "none",
+        "show_view_all": true
+      }
+    },
+    "reviews": {
+      "type": "testimonials",
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "is_placeholder": true,
+            "rating": 5,
+            "quote": "<p>Paste a genuine customer review here.</p>",
+            "author": "Customer name"
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "is_placeholder": true,
+            "rating": 5,
+            "quote": "<p>Paste a genuine customer review here.</p>",
+            "author": "Customer name"
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "is_placeholder": true,
+            "rating": 5,
+            "quote": "<p>Paste a genuine customer review here.</p>",
+            "author": "Customer name"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "settings": {
+        "eyebrow": "Reviews",
+        "heading": "What our customers say",
+        "style": "surface"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>[Placeholder] Describe your real processing and delivery times by region.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "What is your returns policy?",
+            "answer": "<p>[Placeholder] Summarise your returns window and conditions, and link to your full returns page.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Which payment methods do you accept?",
+            "answer": "<p>All payment methods enabled in our Shopify checkout are shown at checkout.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "How can I track my order?",
+            "answer": "<p>You'll receive a shipping confirmation email with tracking information once your order is dispatched.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "eyebrow": "Support",
+        "heading": "Frequently asked questions",
+        "button_label": "Contact us",
+        "split": true,
+        "open_first": false,
+        "style": "none"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "eyebrow": "The ICE list",
+        "heading": "First to know. First to wear.",
+        "text": "<p>Join for new releases, restocks and stories from the studio.</p>",
+        "button_label": "Subscribe",
+        "fine_print": "By subscribing you agree to receive marketing emails. Unsubscribe anytime."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "promises",
+    "featured",
+    "collections",
+    "bestsellers",
+    "story",
+    "new-arrivals",
+    "reviews",
+    "faq",
+    "newsletter"
+  ]
+}

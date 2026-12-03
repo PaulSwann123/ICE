@@ -1,0 +1,72 @@
+{%- comment -%}
+  Cart drawer. Re-rendered via the Section Rendering API (?section_id=cart-drawer)
+  after every cart change, so markup always reflects Shopify's real cart.
+{%- endcomment -%}
+<div class="drawer" id="CartDrawer" role="dialog" aria-modal="true" aria-labelledby="CartDrawerTitle" tabindex="-1">
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel" data-cart-root>
+    <div class="drawer__head">
+      <h2 id="CartDrawerTitle">{{ 'cart.title' | t }} <span class="subtle">({{ cart.item_count }})</span></h2>
+      <button class="icon-btn" type="button" data-drawer-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+
+    {%- if cart.item_count > 0 -%}
+      <div class="drawer__body">
+        {% render 'cart-items', sid: 'drawer' %}
+        {%- if settings.cart_show_note -%}
+          <details class="accordion accordion--compact" style="margin-top:2.4rem">
+            <summary>{{ 'cart.note' | t }}<span class="accordion__icon" aria-hidden="true"></span></summary>
+            <div class="accordion__content">
+              <label class="visually-hidden" for="CartDrawerNote">{{ 'cart.note' | t }}</label>
+              <textarea class="textarea js-cart-note" id="CartDrawerNote" name="note" style="min-height:10rem">{{ cart.note }}</textarea>
+            </div>
+          </details>
+        {%- endif -%}
+      </div>
+      <div class="drawer__foot">
+        {%- if cart.cart_level_discount_applications.size > 0 -%}
+          <ul class="cart-discounts">
+            {%- for discount in cart.cart_level_discount_applications -%}
+              <li>{{ discount.title }} (−{{ discount.total_allocated_amount | money }})</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        <div class="cart-totals">
+          <span>{{ 'cart.subtotal' | t }}</span>
+          <span>{{ cart.total_price | money_with_currency }}</span>
+        </div>
+        <p class="cart-note-small">{{ settings.cart_footer_text }}</p>
+        <form action="{{ routes.cart_url }}" method="post">
+          <button type="submit" name="checkout" class="btn btn--full">{% render 'icon', name: 'lock' %}{{ 'cart.checkout' | t }}</button>
+        </form>
+        <a href="{{ routes.cart_url }}" class="link" style="margin:1.6rem auto 0;display:flex;justify-content:center;width:max-content">{{ 'cart.view_cart' | t }}</a>
+      </div>
+    {%- else -%}
+      <div class="drawer__body">
+        <div class="cart-empty">
+          {% render 'icon', name: 'snowflake' %}
+          <h3>{{ 'cart.empty' | t }}</h3>
+          <p class="subtle">{{ 'cart.empty_text' | t }}</p>
+          <a href="{{ routes.all_products_collection_url }}" class="btn">{{ 'cart.continue_shopping' | t }}</a>
+        </div>
+        {%- if settings.cart_empty_collection != blank and settings.cart_empty_collection.products_count > 0 -%}
+          <div class="cart-upsell">
+            <h3>{{ 'cart.suggestions' | t }}</h3>
+            <div class="grid grid--2">
+              {%- for product in settings.cart_empty_collection.products limit: 4 -%}
+                {% render 'product-card', product: product, sizes: '200px' %}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": []
+}
+{% endschema %}

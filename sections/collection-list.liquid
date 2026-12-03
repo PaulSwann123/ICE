@@ -1,0 +1,70 @@
+{%- liquid
+  assign s = section.settings
+  assign count = section.blocks.size
+-%}
+<section class="section{% if s.style == 'surface' %} section--surface{% endif %}" aria-labelledby="{{ section.id }}-title">
+  <div class="container">
+    <div class="section-head js-reveal">
+      <div>
+        {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        <h2 id="{{ section.id }}-title">{{ s.heading }}</h2>
+      </div>
+      {%- if s.show_view_all -%}<a class="link" href="{{ routes.collections_url }}">{{ 'general.view_all' | t }} {% render 'icon', name: 'arrow' %}</a>{%- endif -%}
+    </div>
+    <ul class="grid {% if count >= 4 %}grid--4{% elsif count == 3 %}grid--3{% else %}grid--2{% endif %}" role="list" style="list-style:none;margin:0;padding:0;--tile-ratio: {{ s.ratio }}">
+      {%- for block in section.blocks -%}
+        {%- assign c = block.settings.collection -%}
+        <li class="js-reveal" style="--delay: {{ forloop.index0 | times: 0.08 }}s" {{ block.shopify_attributes }}>
+          <a class="collection-tile" href="{{ c.url | default: routes.collections_url }}">
+            {%- assign img = block.settings.image | default: c.featured_image -%}
+            {%- if img -%}
+              {{ img | image_url: width: 1200 | image_tag: widths: '400, 600, 800, 1000, 1200', sizes: '(min-width: 990px) 33vw, 50vw', loading: 'lazy', alt: c.title | default: '' }}
+            {%- else -%}
+              {{ 'collection-' | append: forloop.index | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+            <div class="collection-tile__body frost--dark frost">
+              <div>
+                {%- assign tile_title = block.settings.title | default: c.title -%}
+                {%- if tile_title == blank -%}{%- assign tile_title = 'sections.collection_list.placeholder' | t -%}{%- endif -%}
+                <h3>{{ tile_title }}</h3>
+                {%- if c != blank -%}<span>{{ 'sections.collection_list.items' | t: count: c.products_count }}</span>{%- endif -%}
+              </div>
+              <span class="collection-tile__arrow" aria-hidden="true">{% render 'icon', name: 'arrow' %}</span>
+            </div>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Collections" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Shop by collection" },
+    { "type": "select", "id": "ratio", "label": "Tile shape", "default": "3/4", "options": [
+      { "value": "3/4", "label": "Portrait" }, { "value": "1/1", "label": "Square" }, { "value": "4/3", "label": "Landscape" }
+    ] },
+    { "type": "select", "id": "style", "label": "Background", "default": "none", "options": [
+      { "value": "none", "label": "Default" }, { "value": "surface", "label": "Frost" }
+    ] },
+    { "type": "checkbox", "id": "show_view_all", "label": "Show 'View all' link", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "title", "label": "Custom title" },
+        { "type": "image_picker", "id": "image", "label": "Custom image" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Collections", "blocks": [{ "type": "collection" }, { "type": "collection" }, { "type": "collection" }] }]
+}
+{% endschema %}

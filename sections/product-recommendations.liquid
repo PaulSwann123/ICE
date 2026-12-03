@@ -1,0 +1,41 @@
+{%- assign s = section.settings -%}
+<section class="section{% if s.style == 'surface' %} section--surface{% endif %} js-recommendations"
+  data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ s.limit }}&intent={{ s.intent }}"
+  aria-labelledby="{{ section.id }}-title">
+  {%- if recommendations.performed? and recommendations.products_count > 0 -%}
+    <div class="container">
+      <div class="section-head">
+        <div>
+          {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+          <h2 id="{{ section.id }}-title">{{ s.heading }}</h2>
+        </div>
+      </div>
+      <ul class="product-grid product-grid--4" role="list">
+        {%- for product in recommendations.products -%}
+          <li>{% render 'product-card', product: product, index: 10 %}</li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Product recommendations",
+  "tag": "div",
+  "settings": [
+    { "type": "paragraph", "content": "Recommendations are generated automatically by Shopify from order and product data. Manage them with the Search & Discovery app." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Complete the look" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "You may also like" },
+    { "type": "select", "id": "intent", "label": "Type", "default": "related", "options": [
+      { "value": "related", "label": "Related products" }, { "value": "complementary", "label": "Complementary products" }
+    ] },
+    { "type": "range", "id": "limit", "min": 2, "max": 8, "step": 1, "label": "Maximum products", "default": 4 },
+    { "type": "select", "id": "style", "label": "Background", "default": "none", "options": [
+      { "value": "none", "label": "Default" }, { "value": "surface", "label": "Frost" }
+    ] }
+  ],
+  "enabled_on": { "templates": ["product"] },
+  "presets": [{ "name": "Product recommendations" }]
+}
+{% endschema %}

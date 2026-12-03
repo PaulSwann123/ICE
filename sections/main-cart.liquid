@@ -1,0 +1,54 @@
+<div class="page-head container">
+  <p class="eyebrow">{{ shop.name }}</p>
+  <h1>{{ 'cart.title' | t }}</h1>
+</div>
+<div class="container" style="padding-bottom:clamp(6rem,8vw,10rem)" data-cart-section="{{ section.id }}">
+  {%- if cart.item_count > 0 -%}
+    <form action="{{ routes.cart_url }}" method="post" id="CartPageForm" class="account-grid">
+      <div>
+        {% render 'cart-items', sid: section.id %}
+      </div>
+      <div class="frost" style="padding:3.2rem;border-radius:var(--radius);align-self:start;position:sticky;top:10rem">
+        <h2 class="h4">{{ 'cart.summary' | t }}</h2>
+        {%- if cart.cart_level_discount_applications.size > 0 -%}
+          <ul class="cart-discounts">
+            {%- for discount in cart.cart_level_discount_applications -%}<li>{{ discount.title }} (−{{ discount.total_allocated_amount | money }})</li>{%- endfor -%}
+          </ul>
+        {%- endif -%}
+        <div class="cart-totals"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money_with_currency }}</span></div>
+        <p class="cart-note-small">{{ settings.cart_footer_text }}</p>
+        {%- if section.settings.show_note -%}
+          <div class="field">
+            <label for="CartNote">{{ 'cart.note' | t }}</label>
+            <textarea class="textarea js-cart-note" id="CartNote" name="note" style="min-height:10rem">{{ cart.note }}</textarea>
+          </div>
+        {%- endif -%}
+        <button type="submit" name="checkout" class="btn btn--full">{% render 'icon', name: 'lock' %}{{ 'cart.checkout' | t }}</button>
+        {%- if additional_checkout_buttons and section.settings.show_additional -%}
+          <div style="margin-top:1.2rem">{{ content_for_additional_checkout_buttons }}</div>
+        {%- endif -%}
+        <noscript><button type="submit" name="update" class="btn btn--ghost btn--full" style="margin-top:1rem">{{ 'cart.update' | t }}</button></noscript>
+      </div>
+    </form>
+  {%- else -%}
+    <div class="cart-empty">
+      {% render 'icon', name: 'snowflake' %}
+      <h2 class="h3">{{ 'cart.empty' | t }}</h2>
+      <p class="subtle">{{ 'cart.empty_text' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn">{{ 'cart.continue_shopping' | t }}</a>
+      {%- if shop.customer_accounts_enabled and customer == nil -%}
+        <p style="margin-top:2.4rem" class="subtle">{{ 'cart.login_html' | t: link: routes.account_login_url }}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": [
+    { "type": "checkbox", "id": "show_note", "label": "Enable order notes", "default": true },
+    { "type": "checkbox", "id": "show_additional", "label": "Show accelerated checkout buttons", "default": true }
+  ]
+}
+{% endschema %}

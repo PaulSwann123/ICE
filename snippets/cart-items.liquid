@@ -1,0 +1,47 @@
+{%- comment -%} Shared cart line items for drawer and cart page {%- endcomment -%}
+<ul class="cart-items" role="list">
+  {%- for item in cart.items -%}
+    <li class="cart-item" data-line="{{ forloop.index }}" data-key="{{ item.key }}">
+      <a href="{{ item.url }}" class="cart-item__media" tabindex="-1" aria-hidden="true">
+        {%- if item.image -%}
+          {{ item.image | image_url: width: 300 | image_tag: loading: 'lazy', widths: '150, 300', sizes: '9rem', alt: item.image.alt | default: item.product.title }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </a>
+      <div>
+        <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title }}</a>
+        <div class="cart-item__meta">
+          {%- unless item.product.has_only_default_variant -%}
+            <div>{{ item.variant.title }}</div>
+          {%- endunless -%}
+          {%- for property in item.properties -%}
+            {%- assign first_char = property.first | slice: 0 -%}
+            {%- if property.last != blank and first_char != '_' -%}
+              <div>{{ property.first }}: {{ property.last }}</div>
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if item.selling_plan_allocation -%}<div>{{ item.selling_plan_allocation.selling_plan.name }}</div>{%- endif -%}
+          {%- for discount in item.line_level_discount_allocations -%}
+            <div class="cart-item__discount">{{ discount.discount_application.title }} (−{{ discount.amount | money }})</div>
+          {%- endfor -%}
+        </div>
+        <div class="cart-item__row">
+          <div class="qty" data-qty>
+            <button type="button" data-qty-change="-1" aria-label="{{ 'cart.decrease' | t: product: item.product.title | escape }}">{% render 'icon', name: 'minus' %}</button>
+            <label class="visually-hidden" for="Qty-{{ sid }}-{{ forloop.index }}">{{ 'products.product.quantity' | t }}</label>
+            <input type="number" id="Qty-{{ sid }}-{{ forloop.index }}" class="js-line-qty" name="updates[]" data-line="{{ forloop.index }}" value="{{ item.quantity }}" min="0"
+              {% if item.variant.inventory_management == 'shopify' and item.variant.inventory_policy == 'deny' %}max="{{ item.variant.inventory_quantity }}"{% endif %}
+              inputmode="numeric">
+            <button type="button" data-qty-change="1" aria-label="{{ 'cart.increase' | t: product: item.product.title | escape }}">{% render 'icon', name: 'plus' %}</button>
+          </div>
+          <div class="price{% if item.original_line_price > item.final_line_price %} price--sale{% endif %}">
+            <span class="price__current">{{ item.final_line_price | money }}</span>
+            {%- if item.original_line_price > item.final_line_price -%}<s class="price__compare">{{ item.original_line_price | money }}</s>{%- endif -%}
+          </div>
+        </div>
+        <button type="button" class="cart-item__remove" data-line-remove="{{ forloop.index }}" style="margin-top:1rem">{{ 'cart.remove' | t }}<span class="visually-hidden"> {{ item.product.title }}</span></button>
+      </div>
+    </li>
+  {%- endfor -%}
+</ul>

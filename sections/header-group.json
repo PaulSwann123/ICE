@@ -1,0 +1,45 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "msg-1": {
+          "type": "announcement",
+          "settings": {
+            "text": "The new ICE collection has arrived",
+            "link": "shopify://collections/all"
+          }
+        },
+        "msg-2": {
+          "type": "announcement",
+          "settings": {
+            "text": "Designed with clarity. Made for the everyday."
+          }
+        }
+      },
+      "block_order": [
+        "msg-1",
+        "msg-2"
+      ],
+      "settings": {
+        "autoplay": true,
+        "speed": 5
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "main-menu",
+        "layout": "left",
+        "sticky": "scroll-up",
+        "transparent_home": true
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

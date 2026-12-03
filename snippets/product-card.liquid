@@ -1,0 +1,88 @@
+{%- comment -%}
+  Product card. Params: product, index (for lazy-loading), sizes
+{%- endcomment -%}
+{%- liquid
+  assign sizes = sizes | default: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw'
+  assign variant = product.selected_or_first_available_variant
+  assign second_image = nil
+  if settings.card_show_secondary and product.media.size > 1
+    assign second_image = product.media[1]
+  endif
+  assign loading = 'lazy'
+  if index and index < 4
+    assign loading = 'eager'
+  endif
+-%}
+<div class="card ratio-{{ settings.card_image_ratio }}">
+  <a class="card__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true"
+    {%- if settings.card_image_ratio == 'natural' and product.featured_media %} style="--card-ratio: {{ product.featured_media.aspect_ratio }}"{% endif %}>
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 900 | image_tag:
+        widths: '300, 450, 600, 750, 900',
+        sizes: sizes,
+        loading: loading,
+        class: 'card__img--1',
+        alt: product.featured_media.alt | default: product.title
+      }}
+      {%- if second_image -%}
+        {{ second_image | image_url: width: 900 | image_tag:
+          widths: '300, 450, 600, 750, 900',
+          sizes: sizes,
+          loading: 'lazy',
+          class: 'card__img--2',
+          alt: ''
+        }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </a>
+
+  <div class="card__badges">
+    {%- if product.available == false -%}
+      <span class="badge badge--soldout">{{ 'products.product.sold_out' | t }}</span>
+    {%- elsif product.compare_at_price > product.price -%}
+      <span class="badge badge--sale">{{ 'products.product.on_sale' | t }}</span>
+    {%- endif -%}
+  </div>
+
+  {%- if settings.card_quick_add and product.available -%}
+    <div class="card__quick">
+      {%- if product.has_only_default_variant -%}
+        {%- form 'product', product, class: 'js-product-form', novalidate: 'novalidate' -%}
+          <input type="hidden" name="id" value="{{ variant.id }}">
+          <button type="submit" name="add" class="btn btn--sm" aria-label="{{ 'products.product.add_to_cart' | t }}: {{ product.title | escape }}">
+            {% render 'icon', name: 'plus' %}<span>{{ 'products.product.quick_add' | t }}</span>
+          </button>
+        {%- endform -%}
+      {%- else -%}
+        <a href="{{ product.url }}" class="btn btn--sm" aria-label="{{ 'products.product.choose_options' | t }}: {{ product.title | escape }}">
+          {% render 'icon', name: 'arrow' %}<span>{{ 'products.product.choose_options' | t }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="card__info">
+    {%- if settings.card_show_vendor -%}<span class="card__vendor">{{ product.vendor }}</span>{%- endif -%}
+    <h3 class="card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    {% render 'price', product: product, card: true %}
+    {%- if settings.card_show_rating -%}{% render 'rating', product: product %}{%- endif -%}
+    {%- liquid
+      assign color_option = nil
+      for option in product.options_with_values
+        assign oname = option.name | downcase
+        if oname == 'color' or oname == 'colour'
+          assign color_option = option
+        endif
+      endfor
+    -%}
+    {%- if color_option and color_option.values.size > 1 -%}
+      <div class="card__swatches" aria-label="{{ 'products.product.colours_available' | t: count: color_option.values.size }}">
+        {%- for value in color_option.values limit: 6 -%}
+          <span class="card__swatch" title="{{ value | escape }}" style="{% if value.swatch.image %}--swatch: url({{ value.swatch.image | image_url: width: 40 }});{% elsif value.swatch.color %}--swatch: {{ value.swatch.color }};{% endif %}"></span>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>

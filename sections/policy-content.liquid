@@ -1,0 +1,55 @@
+{%- comment -%}
+  Used by the Shipping and Returns page templates. It displays the policy you
+  write in Shopify admin (Settings → Policies). If that policy is empty, the
+  page's own content is shown, and otherwise a clear placeholder.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  case s.policy
+    when 'shipping'
+      assign policy = shop.shipping_policy
+    when 'refund'
+      assign policy = shop.refund_policy
+    when 'privacy'
+      assign policy = shop.privacy_policy
+    when 'terms'
+      assign policy = shop.terms_of_service
+  endcase
+-%}
+<div class="page-head container">
+  {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+  <h1>{{ page.title | default: policy.title }}</h1>
+</div>
+<div class="container container--narrow" style="padding-bottom:clamp(5rem,7vw,9rem)">
+  {%- if s.summary != blank -%}
+    <div class="frost" style="padding:2.8rem 3.2rem;border-radius:var(--radius);margin-bottom:4rem;background:var(--c-surface)">
+      <div class="rte">{{ s.summary }}</div>
+    </div>
+  {%- endif -%}
+  <div class="rte" style="font-size:1.65rem">
+    {%- if s.source == 'policy' and policy.body != blank -%}
+      {{ policy.body }}
+    {%- elsif page.content != blank -%}
+      {{ page.content }}
+    {%- else -%}
+      <p><em>{{ 'pages.policy_placeholder' | t }}</em></p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Policy content",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Customer care" },
+    { "type": "select", "id": "policy", "label": "Policy", "default": "shipping", "options": [
+      { "value": "shipping", "label": "Shipping policy" }, { "value": "refund", "label": "Refund / returns policy" },
+      { "value": "privacy", "label": "Privacy policy" }, { "value": "terms", "label": "Terms of service" }
+    ] },
+    { "type": "select", "id": "source", "label": "Content source", "default": "policy", "options": [
+      { "value": "policy", "label": "Store policy (Settings → Policies)" }, { "value": "page", "label": "This page's content" }
+    ] },
+    { "type": "richtext", "id": "summary", "label": "Highlight box", "info": "Optional short summary shown above the policy. Only state terms you actually offer." }
+  ]
+}
+{% endschema %}

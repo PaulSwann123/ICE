@@ -1,0 +1,84 @@
+{%- liquid
+  assign s = section.settings
+  assign collection = s.collection
+  assign limit = s.limit
+-%}
+<section class="section{% if s.style == 'surface' %} section--surface{% elsif s.style == 'dark' %} section--dark{% endif %}" aria-labelledby="{{ section.id }}-title">
+  <div class="container">
+    <div class="section-head js-reveal">
+      <div>
+        {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        <h2 id="{{ section.id }}-title">{{ s.heading | default: collection.title }}</h2>
+        {%- if s.text != blank -%}<div class="subtle rte">{{ s.text }}</div>{%- endif -%}
+      </div>
+      <div style="display:flex;gap:2rem;align-items:center">
+        {%- if s.layout == 'slider' -%}
+          <div class="slider-nav" data-slider-nav="{{ section.id }}">
+            <button type="button" data-dir="-1" aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'chevron-left' %}</button>
+            <button type="button" data-dir="1" aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'chevron-right' %}</button>
+          </div>
+        {%- endif -%}
+        {%- if s.show_view_all and collection != blank -%}
+          <a href="{{ collection.url }}" class="link">{{ 'general.view_all' | t }} {% render 'icon', name: 'arrow' %}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if s.layout == 'slider' -%}
+      <div class="slider" id="Slider-{{ section.id }}" role="list">
+    {%- else -%}
+      <ul class="product-grid product-grid--{{ s.columns }}" role="list">
+    {%- endif -%}
+      {%- if collection != blank and collection.products_count > 0 -%}
+        {%- for product in collection.products limit: limit -%}
+          <{% if s.layout == 'slider' %}div role="listitem"{% else %}li{% endif %} class="js-reveal" style="--delay: {{ forloop.index0 | modulo: 4 | times: 0.08 }}s">
+            {% render 'product-card', product: product, index: forloop.index0 %}
+          </{% if s.layout == 'slider' %}div{% else %}li{% endif %}>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..4) -%}
+          <{% if s.layout == 'slider' %}div role="listitem"{% else %}li{% endif %}>
+            <div class="card ratio-{{ settings.card_image_ratio }}">
+              <div class="card__media">{{ 'product-' | append: i | placeholder_svg_tag: 'placeholder-svg' }}</div>
+              <div class="card__info">
+                <h3 class="card__title">{{ 'sections.featured_collection.placeholder_title' | t }}</h3>
+                <div class="price"><span class="price__current">{{ 4900 | money }}</span></div>
+              </div>
+            </div>
+          </{% if s.layout == 'slider' %}div{% else %}li{% endif %}>
+        {%- endfor -%}
+      {%- endif -%}
+    {%- if s.layout == 'slider' -%}</div>{%- else -%}</ul>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product showcase",
+  "tag": "div",
+  "class": "section-featured",
+  "settings": [
+    { "type": "paragraph", "content": "Use this section for Featured products, Bestsellers and New arrivals — choose a collection for each. Tip: set a smart collection sorted by 'Best selling' or 'Newest'." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Featured" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "The edit" },
+    { "type": "richtext", "id": "text", "label": "Description" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "min": 2, "max": 16, "step": 1, "label": "Maximum products", "default": 8 },
+    { "type": "select", "id": "layout", "label": "Layout", "default": "grid", "options": [
+      { "value": "grid", "label": "Grid" }, { "value": "slider", "label": "Carousel" }
+    ] },
+    { "type": "select", "id": "columns", "label": "Desktop columns (grid)", "default": "4", "options": [
+      { "value": "3", "label": "3" }, { "value": "4", "label": "4" }
+    ] },
+    { "type": "select", "id": "style", "label": "Background", "default": "none", "options": [
+      { "value": "none", "label": "Default" }, { "value": "surface", "label": "Frost" }, { "value": "dark", "label": "Midnight" }
+    ] },
+    { "type": "checkbox", "id": "show_view_all", "label": "Show 'View all' link", "default": true }
+  ],
+  "presets": [
+    { "name": "Featured products", "settings": { "eyebrow": "Featured", "heading": "The edit" } },
+    { "name": "Bestsellers", "settings": { "eyebrow": "Most loved", "heading": "Bestsellers", "layout": "slider" } },
+    { "name": "New arrivals", "settings": { "eyebrow": "Just landed", "heading": "New arrivals" } }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,31 @@
+<div class="page-head container">
+  <p class="eyebrow">{{ 'blogs.journal' | t }}</p>
+  <h1>{{ blog.title }}</h1>
+</div>
+<div class="container" style="padding-bottom:clamp(6rem,8vw,10rem)">
+  {%- paginate blog.articles by 9 -%}
+    <ul class="grid grid--3 grid--m1" role="list" style="list-style:none;margin:0;padding:0;row-gap:5rem">
+      {%- for article in blog.articles -%}
+        <li class="js-reveal">
+          <a class="article-card" href="{{ article.url }}">
+            <div class="article-card__media">
+              {%- if article.image -%}
+                {{ article.image | image_url: width: 900 | image_tag: widths: '400, 600, 900', sizes: '(min-width: 750px) 33vw, 100vw', loading: 'lazy', alt: article.image.alt | default: article.title }}
+              {%- else -%}
+                {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+            <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | time_tag: format: 'date' }}</time>
+            <h2 class="h3">{{ article.title }}</h2>
+            <p class="subtle">{{ article.excerpt_or_content | strip_html | truncate: 140 }}</p>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {% render 'pagination', paginate: paginate %}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{ "name": "Blog posts", "settings": [] }
+{% endschema %}

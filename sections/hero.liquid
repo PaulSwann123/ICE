@@ -1,0 +1,70 @@
+{%- liquid
+  assign s = section.settings
+-%}
+<section class="hero hero--{{ s.height }} hero--{{ s.alignment }} ice-gradient" style="--hero-overlay: {{ s.overlay | divided_by: 100.0 }}; --hero-align-y: {{ s.vertical }};" aria-label="{{ s.heading | strip_html | escape }}">
+  <div class="hero__media">
+    {%- if s.video != blank -%}
+      {{ s.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '1920x' }}
+    {%- elsif s.image != blank -%}
+      {%- if s.image_mobile != blank -%}
+        <picture>
+          <source media="(max-width: 749px)" srcset="{{ s.image_mobile | image_url: width: 750 }} 750w, {{ s.image_mobile | image_url: width: 1100 }} 1100w" sizes="100vw">
+          {{ s.image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: s.image.alt | escape }}
+        </picture>
+      {%- else -%}
+        {{ s.image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 1920, 2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: s.image.alt | escape }}
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+  {%- if s.image != blank or s.video != blank -%}<div class="hero__overlay"></div>{%- endif -%}
+  {%- if s.show_crystals -%}
+    <div class="hero__crystals" aria-hidden="true"><span></span><span></span><span></span></div>
+  {%- endif -%}
+
+  <div class="container hero__content">
+    <div class="hero__inner">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow hero__eyebrow js-reveal">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="hero__title js-reveal" style="--delay:.1s">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="hero__text js-reveal" style="--delay:.2s">{{ s.text }}</div>{%- endif -%}
+      <div class="hero__ctas js-reveal" style="--delay:.3s">
+        {%- if s.button_label != blank -%}<a href="{{ s.button_link | default: routes.all_products_collection_url }}" class="btn btn--light">{{ s.button_label }}</a>{%- endif -%}
+        {%- if s.button_label_2 != blank -%}<a href="{{ s.button_link_2 | default: routes.collections_url }}" class="btn btn--ghost">{{ s.button_label_2 }}</a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+  {%- if s.show_scroll -%}<a href="#{{ section.id }}-after" class="hero__scroll">{{ 'sections.hero.scroll' | t }}</a>{%- endif -%}
+</section>
+<div id="{{ section.id }}-after"></div>
+
+{% schema %}
+{
+  "name": "Cinematic hero",
+  "tag": "div",
+  "class": "section-hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "2400 × 1400px or larger. Without an image, ICE's signature frosted gradient is shown." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (optional)" },
+    { "type": "video", "id": "video", "label": "Background video (optional)", "info": "Upload in Content → Files. Overrides the image. Keep under 10MB for speed." },
+    { "type": "range", "id": "overlay", "min": 0, "max": 90, "step": 5, "unit": "%", "label": "Image darkening", "default": 35 },
+    { "type": "checkbox", "id": "show_crystals", "label": "Show floating ice crystals", "default": true },
+    { "type": "select", "id": "height", "label": "Height", "default": "full", "options": [
+      { "value": "small", "label": "Small" }, { "value": "medium", "label": "Medium" }, { "value": "full", "label": "Full screen" }
+    ] },
+    { "type": "select", "id": "alignment", "label": "Text alignment", "default": "left", "options": [
+      { "value": "left", "label": "Left" }, { "value": "center", "label": "Centre" }, { "value": "right", "label": "Right" }
+    ] },
+    { "type": "select", "id": "vertical", "label": "Vertical position", "default": "flex-end", "options": [
+      { "value": "flex-start", "label": "Top" }, { "value": "center", "label": "Middle" }, { "value": "flex-end", "label": "Bottom" }
+    ] },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "New season" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Clarity, crystallised." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Premium essentials engineered with precision. Replace this text with your own headline message.</p>" },
+    { "type": "text", "id": "button_label", "label": "Primary button label", "default": "Shop now" },
+    { "type": "url", "id": "button_link", "label": "Primary button link", "default": "/collections/all" },
+    { "type": "text", "id": "button_label_2", "label": "Secondary button label", "default": "Explore collections" },
+    { "type": "url", "id": "button_link_2", "label": "Secondary button link", "default": "/collections" },
+    { "type": "checkbox", "id": "show_scroll", "label": "Show scroll indicator", "default": true }
+  ],
+  "presets": [{ "name": "Cinematic hero" }]
+}
+{% endschema %}

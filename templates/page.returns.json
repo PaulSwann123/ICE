@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "main": {
+      "type": "policy-content",
+      "settings": {
+        "eyebrow": "Customer care",
+        "policy": "refund",
+        "source": "policy"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How do I start a return?",
+            "answer": "<p>[Placeholder] Explain the steps a customer takes to start a return.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "When will I receive my refund?",
+            "answer": "<p>[Placeholder] Explain when refunds are issued and how long they take to appear.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I exchange an item?",
+            "answer": "<p>[Placeholder] Explain whether exchanges are offered.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "settings": {
+        "eyebrow": "Returns",
+        "heading": "Returns questions",
+        "button_label": "Contact us",
+        "split": true,
+        "open_first": false,
+        "style": "surface"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "faq"
+  ]
+}

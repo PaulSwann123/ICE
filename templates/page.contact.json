@@ -1,0 +1,75 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-contact",
+      "blocks": {
+        "email": {
+          "type": "info",
+          "settings": {
+            "icon": "mail",
+            "title": "Email",
+            "text": "<p>[Add your support email]</p>"
+          }
+        },
+        "hours": {
+          "type": "info",
+          "settings": {
+            "icon": "clock",
+            "title": "Hours",
+            "text": "<p>[Add your support hours and time zone]</p>"
+          }
+        },
+        "address": {
+          "type": "info",
+          "settings": {
+            "icon": "pin",
+            "title": "Studio",
+            "text": "<p>[Add your business address, if public]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "email",
+        "hours",
+        "address"
+      ],
+      "settings": {
+        "eyebrow": "Client services"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Where is my order?",
+            "answer": "<p>Use the tracking link in your shipping confirmation email, or sign in to your account to view order status.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change or cancel my order?",
+            "answer": "<p>[Placeholder] Explain whether and how customers can change an order after purchase.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2"
+      ],
+      "settings": {
+        "eyebrow": "Quick answers",
+        "heading": "Before you write",
+        "split": true,
+        "open_first": false,
+        "style": "surface"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "faq"
+  ]
+}

@@ -1,0 +1,80 @@
+{%- assign s = section.settings -%}
+<div class="page-head container">
+  <p class="eyebrow">{{ s.eyebrow }}</p>
+  <h1>{{ page.title }}</h1>
+  {%- if page.content != blank -%}<div class="rte">{{ page.content }}</div>{%- endif -%}
+</div>
+<div class="container" style="padding-bottom:clamp(6rem,8vw,10rem)">
+  <div class="contact">
+    <aside class="contact__card frost section--surface" style="background:var(--c-surface)">
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }} style="display:flex;gap:1.6rem">
+          <span class="feature__icon" style="width:4.4rem;height:4.4rem;margin:0;flex:none" aria-hidden="true">{% render 'icon', name: block.settings.icon %}</span>
+          <div>
+            <h3>{{ block.settings.title }}</h3>
+            <div class="rte">{{ block.settings.text }}</div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </aside>
+
+    <div>
+      {%- form 'contact', id: 'ContactForm' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="form-message form-message--success" role="status" tabindex="-1" autofocus>{{ 'contact.success' | t }}</p>
+        {%- elsif form.errors -%}
+          <div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <div class="form-grid form-grid--2">
+          <div class="field">
+            <label for="ContactName">{{ 'contact.name' | t }}</label>
+            <input class="input" id="ContactName" type="text" name="contact[name]" autocomplete="name" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}">
+          </div>
+          <div class="field">
+            <label for="ContactEmail">{{ 'contact.email' | t }} <span aria-hidden="true">*</span></label>
+            <input class="input" id="ContactEmail" type="email" name="contact[email]" autocomplete="email" required aria-required="true"
+              value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}">
+          </div>
+        </div>
+        <div class="form-grid form-grid--2">
+          <div class="field">
+            <label for="ContactPhone">{{ 'contact.phone' | t }}</label>
+            <input class="input" id="ContactPhone" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}">
+          </div>
+          <div class="field">
+            <label for="ContactOrder">{{ 'contact.order' | t }}</label>
+            <input class="input" id="ContactOrder" type="text" name="contact[order_number]" value="{{ form.order_number }}">
+          </div>
+        </div>
+        <div class="field">
+          <label for="ContactBody">{{ 'contact.message' | t }} <span aria-hidden="true">*</span></label>
+          <textarea class="textarea" id="ContactBody" name="contact[body]" required aria-required="true">{{ form.body }}</textarea>
+        </div>
+        <button type="submit" class="btn">{{ 'contact.send' | t }} {% render 'icon', name: 'arrow' %}</button>
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Contact page",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Client services" }
+  ],
+  "blocks": [
+    {
+      "type": "info",
+      "name": "Contact detail",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "mail", "options": [
+          { "value": "mail", "label": "Email" }, { "value": "phone", "label": "Phone" }, { "value": "pin", "label": "Location" },
+          { "value": "clock", "label": "Hours" }, { "value": "chat", "label": "Chat" }
+        ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "Email" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>[Add your support email]</p>" }
+      ]
+    }
+  ]
+}
+{% endschema %}

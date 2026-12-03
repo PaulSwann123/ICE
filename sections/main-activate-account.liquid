@@ -1,0 +1,19 @@
+<div class="section ice-gradient" style="min-height:80vh;display:flex;align-items:center">
+  <div class="container">
+    <div class="account-auth frost">
+      <h1>{{ 'customer.activate.title' | t }}</h1>
+      <p class="subtle center">{{ 'customer.activate.text' | t }}</p>
+      {%- form 'activate_customer_password' -%}
+        {%- if form.errors -%}<div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="field"><label for="ActPassword">{{ 'customer.password' | t }}</label><input class="input" type="password" id="ActPassword" name="customer[password]" autocomplete="new-password" required></div>
+        <div class="field"><label for="ActPasswordConfirm">{{ 'customer.password_confirm' | t }}</label><input class="input" type="password" id="ActPasswordConfirm" name="customer[password_confirmation]" autocomplete="new-password" required></div>
+        <button class="btn" type="submit">{{ 'customer.activate.submit' | t }}</button>
+        <button class="btn btn--ghost" type="submit" name="decline">{{ 'customer.activate.decline' | t }}</button>
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Activate account", "settings": [] }
+{% endschema %}

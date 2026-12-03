@@ -1,0 +1,50 @@
+{%- comment -%}
+  Storefront filtering (Shopify native). Works without JavaScript via GET; JS
+  auto-submits on change. Params: results (collection or search), id_suffix
+{%- endcomment -%}
+<form class="facets js-facets" action="{{ request.path }}" method="get" id="FacetsForm-{{ id_suffix }}">
+  {%- if results.terms -%}
+    <input type="hidden" name="q" value="{{ results.terms | escape }}">
+    <input type="hidden" name="options[prefix]" value="last">
+  {%- endif -%}
+  {%- if results.sort_by -%}<input type="hidden" name="sort_by" value="{{ results.sort_by }}">{%- endif -%}
+  {%- for filter in results.filters -%}
+    {%- case filter.type -%}
+      {%- when 'boolean', 'list' -%}
+        <details{% if forloop.index <= 3 or filter.active_values.size > 0 %} open{% endif %}>
+          <summary>{{ filter.label }}{% render 'icon', name: 'chevron-down' %}</summary>
+          <ul role="list">
+            {%- for value in filter.values -%}
+              <li>
+                <label class="checkbox" for="Filter-{{ id_suffix }}-{{ filter.param_name | handle }}-{{ forloop.index }}">
+                  <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"
+                    id="Filter-{{ id_suffix }}-{{ filter.param_name | handle }}-{{ forloop.index }}"
+                    {% if value.active %}checked{% endif %}
+                    {% if value.count == 0 and value.active == false %}disabled{% endif %}>
+                  <span>{{ value.label }}</span>
+                  <span class="count">{{ value.count }}</span>
+                </label>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </details>
+      {%- when 'price_range' -%}
+        {%- assign currency = cart.currency.symbol -%}
+        <details open>
+          <summary>{{ filter.label }}{% render 'icon', name: 'chevron-down' %}</summary>
+          <div class="facets__price">
+            <label class="visually-hidden" for="Price-gte-{{ id_suffix }}">{{ 'collections.filters.from' | t }}</label>
+            <input class="input" type="number" inputmode="decimal" id="Price-gte-{{ id_suffix }}" name="{{ filter.min_value.param_name }}"
+              placeholder="{{ currency }}0" min="0" max="{{ filter.range_max | money_without_currency | remove: ',' }}"
+              {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | remove: ',' }}"{% endif %}>
+            <span>–</span>
+            <label class="visually-hidden" for="Price-lte-{{ id_suffix }}">{{ 'collections.filters.to' | t }}</label>
+            <input class="input" type="number" inputmode="decimal" id="Price-lte-{{ id_suffix }}" name="{{ filter.max_value.param_name }}"
+              placeholder="{{ currency }}{{ filter.range_max | money_without_currency | remove: ',' }}" min="0" max="{{ filter.range_max | money_without_currency | remove: ',' }}"
+              {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | remove: ',' }}"{% endif %}>
+          </div>
+        </details>
+    {%- endcase -%}
+  {%- endfor -%}
+  <noscript><button type="submit" class="btn btn--sm btn--full" style="margin-top:2rem">{{ 'collections.filters.apply' | t }}</button></noscript>
+</form>

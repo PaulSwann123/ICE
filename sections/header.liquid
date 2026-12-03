@@ -1,0 +1,178 @@
+{%- liquid
+  assign transparent = false
+  if section.settings.transparent_home and request.page_type == 'index'
+    assign transparent = true
+  endif
+-%}
+<div class="header-wrapper js-header{% if transparent %} is-transparent{% endif %}" data-sticky="{{ section.settings.sticky }}">
+  <header class="header header--{{ section.settings.layout }}">
+    <div class="container header__inner">
+      <div class="header__left">
+        <button class="icon-btn header__menu-toggle" type="button" aria-controls="MenuDrawer" aria-expanded="false" data-drawer-open="MenuDrawer" aria-label="{{ 'general.menu' | t }}">
+          {% render 'icon', name: 'menu' %}
+        </button>
+        {%- if section.settings.layout == 'center' -%}
+          <button class="icon-btn" type="button" data-search-open aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</button>
+        {%- endif -%}
+      </div>
+
+      {%- capture logo -%}
+        <a href="{{ routes.root_url }}" aria-label="{{ shop.name }}">
+          {%- if settings.logo != blank -%}
+            {%- assign logo_alt = settings.logo.alt | default: shop.name -%}
+            {{ settings.logo | image_url: width: 600 | image_tag: class: 'header__logo-img--default', widths: '150, 300, 450, 600', sizes: 'var(--logo-width)', alt: logo_alt, loading: 'eager', fetchpriority: 'high' }}
+            {%- if section.settings.logo_inverse != blank -%}
+              {{ section.settings.logo_inverse | image_url: width: 600 | image_tag: class: 'header__logo-img--inverse', widths: '150, 300, 450, 600', alt: logo_alt }}
+            {%- endif -%}
+          {%- else -%}
+            <span class="wordmark">{{ shop.name }}</span>
+          {%- endif -%}
+        </a>
+      {%- endcapture -%}
+      {%- if request.page_type == 'index' -%}
+        <h1 class="header__logo">{{ logo }}</h1>
+      {%- else -%}
+        <div class="header__logo">{{ logo }}</div>
+      {%- endif -%}
+
+      <nav class="header__nav" aria-label="{{ 'general.main_navigation' | t }}">
+        <ul role="list">
+          {%- for link in section.settings.menu.links -%}
+            <li>
+              {%- if link.links != blank -%}
+                <details class="js-nav-details">
+                  <summary>{{ link.title }}{% render 'icon', name: 'chevron-down' %}</summary>
+                  <div class="mega frost{% if link.links.size > 0 and link.links[0].links != blank %} mega--wide{% endif %}">
+                    {%- assign has_grandchildren = false -%}
+                    {%- for child in link.links -%}{%- if child.links != blank -%}{%- assign has_grandchildren = true -%}{%- endif -%}{%- endfor -%}
+                    {%- if has_grandchildren -%}
+                      {%- for child in link.links -%}
+                        <ul role="list">
+                          <li><a class="mega__title" href="{{ child.url }}">{{ child.title }}</a></li>
+                          {%- for grandchild in child.links -%}
+                            <li><a href="{{ grandchild.url }}"{% if grandchild.current %} aria-current="page"{% endif %}>{{ grandchild.title }}</a></li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- endfor -%}
+                    {%- else -%}
+                      <ul role="list">
+                        {%- for child in link.links -%}
+                          <li><a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title }}</a></li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- endif -%}
+                  </div>
+                </details>
+              {%- else -%}
+                <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        {%- if section.settings.layout != 'center' -%}
+          <button class="icon-btn" type="button" data-search-open aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</button>
+        {%- endif -%}
+        {%- if shop.customer_accounts_enabled -%}
+          <a class="icon-btn header__account" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" aria-label="{% if customer %}{{ 'customer.account.title' | t }}{% else %}{{ 'customer.login.title' | t }}{% endif %}">
+            {% render 'icon', name: 'account' %}
+          </a>
+        {%- endif -%}
+        <a class="icon-btn" href="{{ routes.cart_url }}" id="CartToggle" data-cart-open aria-label="{{ 'general.cart' | t }}">
+          {% render 'icon', name: 'cart' %}
+          <span class="cart-count" data-cart-count data-count="{{ cart.item_count }}" aria-hidden="true">{% if cart.item_count > 0 %}{{ cart.item_count }}{% endif %}</span>
+          <span class="visually-hidden" data-cart-count-label>{{ 'cart.item_count' | t: count: cart.item_count }}</span>
+        </a>
+      </div>
+    </div>
+  </header>
+</div>
+
+{%- comment -%} Mobile menu drawer {%- endcomment -%}
+<div class="drawer drawer--left" id="MenuDrawer" role="dialog" aria-modal="true" aria-label="{{ 'general.menu' | t }}" tabindex="-1">
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <h2>{{ 'general.menu' | t }}</h2>
+      <button class="icon-btn" type="button" data-drawer-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <nav class="drawer__body mobile-nav" aria-label="{{ 'general.main_navigation' | t }}">
+      <ul role="list">
+        {%- for link in section.settings.menu.links -%}
+          <li>
+            {%- if link.links != blank -%}
+              <details>
+                <summary>{{ link.title }}{% render 'icon', name: 'chevron-down' %}</summary>
+                <ul role="list">
+                  <li><a href="{{ link.url }}">{{ 'general.view_all' | t }}</a></li>
+                  {%- for child in link.links -%}
+                    <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                    {%- for grandchild in child.links -%}
+                      <li><a href="{{ grandchild.url }}" style="padding-left:1.2rem">{{ grandchild.title }}</a></li>
+                    {%- endfor -%}
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a href="{{ link.url }}">{{ link.title }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="mobile-nav__footer">
+        {%- if shop.customer_accounts_enabled -%}
+          <a class="btn btn--ghost btn--full" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">
+            {% render 'icon', name: 'account' %}{% if customer %}{{ 'customer.account.title' | t }}{% else %}{{ 'customer.login.title' | t }}{% endif %}
+          </a>
+        {%- endif -%}
+      </div>
+    </nav>
+  </div>
+</div>
+
+{%- comment -%} Search modal with predictive search {%- endcomment -%}
+<div class="search-modal" id="SearchModal" role="dialog" aria-modal="true" aria-label="{{ 'general.search' | t }}">
+  <div class="drawer__overlay" data-search-close></div>
+  <div class="search-modal__panel frost">
+    <div class="container">
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search-modal__form">
+        {% render 'icon', name: 'search' %}
+        <label class="visually-hidden" for="SearchModalInput">{{ 'general.search' | t }}</label>
+        <input type="search" id="SearchModalInput" name="q" placeholder="{{ 'search.placeholder' | t }}" autocomplete="off"
+          {% if settings.predictive_search %}data-predictive role="combobox" aria-expanded="false" aria-controls="PredictiveResults" aria-autocomplete="list"{% endif %}>
+        <input type="hidden" name="options[prefix]" value="last">
+        <button class="icon-btn" type="button" data-search-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+      </form>
+      <div id="PredictiveResults" class="predictive" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.ICE = window.ICE || {};
+  window.ICE.headerTransparent = {{ transparent | json }};
+</script>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "select", "id": "layout", "label": "Logo position", "default": "left", "options": [
+      { "value": "left", "label": "Left, menu centred" },
+      { "value": "center", "label": "Centred" }
+    ] },
+    { "type": "select", "id": "sticky", "label": "Sticky header", "default": "scroll-up", "options": [
+      { "value": "none", "label": "None" },
+      { "value": "always", "label": "Always" },
+      { "value": "scroll-up", "label": "On scroll up" }
+    ] },
+    { "type": "checkbox", "id": "transparent_home", "label": "Transparent over homepage hero", "default": true },
+    { "type": "image_picker", "id": "logo_inverse", "label": "Light logo for transparent header", "info": "Optional white version of your logo." }
+  ],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

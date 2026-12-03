@@ -1,0 +1,52 @@
+{%- comment -%}
+  Renders a product or variant price. Only shows a discount when the store has
+  a genuine compare-at price set on the variant — nothing is invented.
+  Params: product (required), variant (optional), show_save (bool), price_id (string)
+{%- endcomment -%}
+{%- liquid
+  if variant == blank
+    assign target = product.selected_or_first_available_variant
+    assign is_product_level = true
+  else
+    assign target = variant
+  endif
+  assign price = target.price
+  assign compare = target.compare_at_price
+  if is_product_level and product.price_varies and card
+    assign price = product.price_min
+    assign compare = product.compare_at_price_min
+  endif
+  assign on_sale = false
+  if compare > price
+    assign on_sale = true
+  endif
+-%}
+<div class="price{% if on_sale %} price--sale{% endif %}"{% if price_id %} id="{{ price_id }}"{% endif %} data-price>
+  {%- if on_sale -%}
+    <span class="visually-hidden">{{ 'products.product.sale_price' | t }}</span>
+  {%- else -%}
+    <span class="visually-hidden">{{ 'products.product.regular_price' | t }}</span>
+  {%- endif -%}
+  <span class="price__current">
+    {%- if is_product_level and product.price_varies and card -%}
+      {{- 'products.product.price_from' | t: price: price | money -}}
+    {%- else -%}
+      {{- price | money -}}
+    {%- endif -%}
+  </span>
+  {%- if on_sale -%}
+    <span class="visually-hidden">{{ 'products.product.regular_price' | t }}</span>
+    <s class="price__compare">{{ compare | money }}</s>
+    {%- if show_save -%}
+      {%- assign saving = compare | minus: price | times: 100.0 | divided_by: compare | round -%}
+      <span class="price__save">{{ 'products.product.save_percent' | t: percent: saving }}</span>
+    {%- endif -%}
+  {%- endif -%}
+  {%- if target.unit_price_measurement -%}
+    <span class="price__unit">
+      {{- target.unit_price | money }}/
+      {%- if target.unit_price_measurement.reference_value != 1 -%}{{ target.unit_price_measurement.reference_value }}{%- endif -%}
+      {{ target.unit_price_measurement.reference_unit -}}
+    </span>
+  {%- endif -%}
+</div>

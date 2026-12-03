@@ -1,0 +1,46 @@
+{%- assign s = section.settings -%}
+<section class="section" aria-labelledby="{{ section.id }}-title">
+  <div class="container">
+    <div class="newsletter ice-gradient js-reveal">
+      {%- if s.image != blank -%}
+        <div class="newsletter__bg">{{ s.image | image_url: width: 1800 | image_tag: loading: 'lazy', widths: '750, 1200, 1800', sizes: '100vw', alt: '' }}</div>
+      {%- endif -%}
+      {%- if s.eyebrow != blank -%}<p class="eyebrow" style="color:var(--c-ice)">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2 id="{{ section.id }}-title">{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<div>{{ s.text }}</div>{%- endif -%}
+      {%- assign form_id = 'Newsletter-' | append: section.id -%}
+      {%- form 'customer', id: form_id -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="newsletter__form frost frost--dark">
+          <label class="visually-hidden" for="NewsletterEmail-{{ section.id }}">{{ 'newsletter.email' | t }}</label>
+          <input class="input" id="NewsletterEmail-{{ section.id }}" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ 'newsletter.email' | t }}"
+            {% if form.errors %}aria-invalid="true" aria-describedby="NewsletterError-{{ section.id }}"{% endif %}>
+          <button type="submit" class="btn btn--ice">{{ s.button_label }}</button>
+        </div>
+        {%- if form.posted_successfully? -%}
+          <p class="form-message form-message--success" role="status">{{ 'newsletter.success' | t }}</p>
+        {%- elsif form.errors -%}
+          <p class="form-message form-message--error" id="NewsletterError-{{ section.id }}" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+        {%- endif -%}
+      {%- endform -%}
+      {%- if s.fine_print != blank -%}<p class="newsletter__fine">{{ s.fine_print }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "div",
+  "settings": [
+    { "type": "paragraph", "content": "Subscribers are saved as customers with email marketing consent in Shopify admin." },
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The ICE list" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "First to know. First to wear." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Join for new releases, restocks and stories from the studio.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Subscribe" },
+    { "type": "text", "id": "fine_print", "label": "Fine print", "default": "By subscribing you agree to receive marketing emails. Unsubscribe anytime." }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

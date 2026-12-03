@@ -1,0 +1,70 @@
+{%- assign s = section.settings -%}
+<section class="section{% if s.compact %} section--tight{% endif %}{% if s.style == 'surface' %} section--surface{% elsif s.style == 'dark' %} section--dark{% endif %}"{% if s.heading != blank %} aria-labelledby="{{ section.id }}-title"{% endif %}>
+  <div class="container">
+    {%- if s.heading != blank or s.eyebrow != blank -%}
+      <div class="section-head section-head--center js-reveal">
+        {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 id="{{ section.id }}-title">{{ s.heading }}</h2>{%- endif -%}
+      </div>
+    {%- endif -%}
+    <ul role="list" style="list-style:none;margin:0;padding:0" class="{% if s.compact %}trust-strip{% else %}grid {% if section.blocks.size >= 4 %}grid--4{% elsif section.blocks.size == 3 %}grid--3{% else %}md-grid--2{% endif %} grid--m1{% endif %}">
+      {%- for block in section.blocks -%}
+        <li class="js-reveal" style="--delay: {{ forloop.index0 | times: 0.08 }}s" {{ block.shopify_attributes }}>
+          <div class="feature{% unless s.compact %} frost{% if s.style == 'dark' %} frost--dark{% endif %}{% endunless %}">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 120 | image_tag: class: 'feature__img', loading: 'lazy', alt: '' }}
+            {%- else -%}
+              <span class="feature__icon" aria-hidden="true">{% render 'icon', name: block.settings.icon %}</span>
+            {%- endif -%}
+            <div>
+              {%- if block.settings.title != blank -%}<h3>{{ block.settings.title }}</h3>{%- endif -%}
+              {%- if block.settings.text != blank -%}<p>{{ block.settings.text }}</p>{%- endif -%}
+            </div>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand promises",
+  "tag": "div",
+  "settings": [
+    { "type": "paragraph", "content": "Only list promises your business actually offers. Avoid unverified certifications or guarantees." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading" },
+    { "type": "checkbox", "id": "compact", "label": "Compact strip layout", "default": true },
+    { "type": "select", "id": "style", "label": "Background", "default": "none", "options": [
+      { "value": "none", "label": "Default" }, { "value": "surface", "label": "Frost" }, { "value": "dark", "label": "Midnight" }
+    ] }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "snowflake", "options": [
+          { "value": "snowflake", "label": "Snowflake" }, { "value": "diamond", "label": "Diamond" }, { "value": "truck", "label": "Delivery" },
+          { "value": "return", "label": "Returns" }, { "value": "lock", "label": "Secure" }, { "value": "leaf", "label": "Leaf" },
+          { "value": "chat", "label": "Support" }, { "value": "gift", "label": "Gift" }, { "value": "star", "label": "Star" }, { "value": "clock", "label": "Clock" }
+        ] },
+        { "type": "image_picker", "id": "image", "label": "Custom icon image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Column title" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Describe a genuine benefit of shopping with you." }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{
+    "name": "Brand promises",
+    "blocks": [
+      { "type": "column", "settings": { "icon": "lock", "title": "Secure checkout", "text": "Payments processed by Shopify Checkout." } },
+      { "type": "column", "settings": { "icon": "truck", "title": "Tracked delivery", "text": "Edit this to describe your shipping." } },
+      { "type": "column", "settings": { "icon": "return", "title": "Easy returns", "text": "Edit this to summarise your returns policy." } },
+      { "type": "column", "settings": { "icon": "chat", "title": "Real support", "text": "Edit this with your support hours." } }
+    ]
+  }]
+}
+{% endschema %}

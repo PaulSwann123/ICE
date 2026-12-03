@@ -1,0 +1,15 @@
+<div class="container not-found">
+  <p class="not-found__code" aria-hidden="true">404</p>
+  <h1 class="h2">{{ 'general.404_title' | t }}</h1>
+  <p class="subtle">{{ 'general.404_text' | t }}</p>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="search-form" style="margin-top:3.2rem">
+    <label class="visually-hidden" for="NotFoundSearch">{{ 'general.search' | t }}</label>
+    <input class="input" id="NotFoundSearch" type="search" name="q" placeholder="{{ 'search.placeholder' | t }}">
+    <button class="btn" type="submit">{{ 'general.search' | t }}</button>
+  </form>
+  <a class="link" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue_shopping' | t }} {% render 'icon', name: 'arrow' %}</a>
+</div>
+
+{% schema %}
+{ "name": "404", "settings": [] }
+{% endschema %}

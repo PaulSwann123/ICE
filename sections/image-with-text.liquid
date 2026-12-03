@@ -1,0 +1,40 @@
+{%- assign s = section.settings -%}
+<section class="section{% if s.style == 'surface' %} section--surface{% elsif s.style == 'dark' %} section--dark{% endif %}">
+  <div class="container">
+    <div class="iwt{% if s.reverse %} iwt--reverse{% endif %}">
+      <div class="iwt__media js-reveal">
+        {%- if s.image != blank -%}
+          {{ s.image | image_url: width: 1600 | image_tag: widths: '500, 800, 1100, 1400, 1600', sizes: '(min-width: 750px) 50vw, 100vw', loading: 'lazy', alt: s.image.alt | escape }}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </div>
+      <div class="iwt__text js-reveal" style="--delay:.12s">
+        {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2>{{ s.heading }}</h2>{%- endif -%}
+        {%- if s.text != blank -%}<div class="rte">{{ s.text }}</div>{%- endif -%}
+        {%- if s.button_label != blank -%}<a href="{{ s.button_link | default: routes.root_url }}" class="btn{% if s.style == 'dark' %} btn--light{% endif %}">{{ s.button_label }}</a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "tag": "div",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "checkbox", "id": "reverse", "label": "Image on right", "default": false },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The ICE standard" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Designed in silence. Built with precision." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tell your story here. Share what makes your products different — materials, process and the people behind them.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Our story" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "select", "id": "style", "label": "Background", "default": "none", "options": [
+      { "value": "none", "label": "Default" }, { "value": "surface", "label": "Frost" }, { "value": "dark", "label": "Midnight" }
+    ] }
+  ],
+  "presets": [{ "name": "Image with text" }]
+}
+{% endschema %}

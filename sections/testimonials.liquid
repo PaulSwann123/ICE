@@ -1,0 +1,88 @@
+{%- comment -%}
+  Customer reviews. IMPORTANT: Only publish genuine reviews from real customers,
+  with their permission. Placeholder blocks are flagged in the theme editor and
+  hidden from the live storefront until you edit them.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- liquid
+  assign real_count = 0
+  for block in section.blocks
+    unless block.settings.is_placeholder
+      assign real_count = real_count | plus: 1
+    endunless
+  endfor
+-%}
+{%- if real_count > 0 or request.design_mode -%}
+<section class="section{% if s.style == 'surface' %} section--surface{% elsif s.style == 'dark' %} section--dark{% endif %}" aria-labelledby="{{ section.id }}-title">
+  <div class="container">
+    <div class="section-head section-head--center js-reveal">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2 id="{{ section.id }}-title">{{ s.heading }}</h2>
+    </div>
+    <ul class="grid {% if section.blocks.size >= 3 %}grid--3{% else %}md-grid--2{% endif %} grid--m1" role="list" style="list-style:none;margin:0;padding:0">
+      {%- for block in section.blocks -%}
+        {%- if block.settings.is_placeholder == false or request.design_mode -%}
+          <li class="js-reveal" style="--delay: {{ forloop.index0 | times: 0.08 }}s" {{ block.shopify_attributes }}>
+            <figure class="review frost{% if s.style == 'dark' %} frost--dark{% endif %}" style="margin:0">
+              {%- if block.settings.rating > 0 -%}
+                <div class="review__stars" aria-label="{{ 'products.product.rating' | t: rating: block.settings.rating, max: 5 }}">
+                  {%- for i in (1..5) -%}{%- if i <= block.settings.rating -%}★{%- else -%}☆{%- endif -%}{%- endfor -%}
+                </div>
+              {%- endif -%}
+              <blockquote>{{ block.settings.quote }}</blockquote>
+              <figcaption class="review__author">
+                {%- if block.settings.avatar != blank -%}
+                  {{ block.settings.avatar | image_url: width: 120 | image_tag: loading: 'lazy', alt: block.settings.author }}
+                {%- endif -%}
+                <div>
+                  <strong>{{ block.settings.author }}</strong>
+                  {%- if block.settings.product != blank -%}
+                    <a class="review__product" href="{{ block.settings.product.url }}">{{ 'sections.testimonials.purchased' | t: product: block.settings.product.title }}</a>
+                  {%- elsif block.settings.detail != blank -%}
+                    <span class="review__product">{{ block.settings.detail }}</span>
+                  {%- endif -%}
+                </div>
+              </figcaption>
+              {%- if block.settings.is_placeholder and request.design_mode -%}
+                <span class="placeholder-note">{{ 'sections.testimonials.placeholder_note' | t }}</span>
+              {%- endif -%}
+            </figure>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Customer reviews",
+  "tag": "div",
+  "settings": [
+    { "type": "paragraph", "content": "Only add genuine reviews from real customers (with permission). Blocks marked as placeholder are only visible in the theme editor, never to shoppers." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Reviews" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "What our customers say" },
+    { "type": "select", "id": "style", "label": "Background", "default": "surface", "options": [
+      { "value": "none", "label": "Default" }, { "value": "surface", "label": "Frost" }, { "value": "dark", "label": "Midnight" }
+    ] }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "checkbox", "id": "is_placeholder", "label": "Placeholder (hide from shoppers)", "default": true, "info": "Uncheck once you have entered a genuine customer review." },
+        { "type": "range", "id": "rating", "min": 0, "max": 5, "step": 1, "label": "Star rating (0 hides stars)", "default": 5 },
+        { "type": "richtext", "id": "quote", "label": "Review", "default": "<p>Paste a genuine customer review here.</p>" },
+        { "type": "text", "id": "author", "label": "Customer name", "default": "Customer name" },
+        { "type": "text", "id": "detail", "label": "Detail (e.g. 'Verified buyer')", "info": "Only use 'Verified' labels if you have verified the purchase." },
+        { "type": "product", "id": "product", "label": "Product reviewed" },
+        { "type": "image_picker", "id": "avatar", "label": "Photo (with permission)" }
+      ]
+    }
+  ],
+  "max_blocks": 9,
+  "presets": [{ "name": "Customer reviews", "blocks": [{ "type": "review" }, { "type": "review" }, { "type": "review" }] }]
+}
+{% endschema %}

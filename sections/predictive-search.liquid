@@ -1,0 +1,54 @@
+{%- if predictive_search.performed -%}
+  {%- liquid
+    assign r = predictive_search.resources
+    assign has_any = false
+    if r.products.size > 0 or r.collections.size > 0 or r.pages.size > 0 or r.queries.size > 0
+      assign has_any = true
+    endif
+  -%}
+  {%- if has_any -%}
+    <div class="predictive__grid">
+      <div style="display:grid;gap:2.4rem;align-content:start">
+        {%- if r.queries.size > 0 -%}
+          <div>
+            <h3>{{ 'search.suggestions' | t }}</h3>
+            <ul role="list">
+              {%- for q in r.queries -%}<li><a href="{{ q.url }}">{{ q.styled_text }}</a></li>{%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+        {%- if r.collections.size > 0 -%}
+          <div>
+            <h3>{{ 'collections.label' | t }}</h3>
+            <ul role="list">{%- for c in r.collections -%}<li><a href="{{ c.url }}">{{ c.title }}</a></li>{%- endfor -%}</ul>
+          </div>
+        {%- endif -%}
+        {%- if r.pages.size > 0 -%}
+          <div>
+            <h3>{{ 'search.pages' | t }}</h3>
+            <ul role="list">{%- for p in r.pages -%}<li><a href="{{ p.url }}">{{ p.title }}</a></li>{%- endfor -%}</ul>
+          </div>
+        {%- endif -%}
+      </div>
+      {%- if r.products.size > 0 -%}
+        <div>
+          <h3>{{ 'search.products' | t }}</h3>
+          <div class="predictive__products" role="listbox" aria-label="{{ 'search.products' | t }}">
+            {%- for product in r.products -%}
+              <a class="predictive__product" href="{{ product.url }}" role="option" aria-selected="false">
+                {%- if product.featured_media -%}{{ product.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}
+                <div>
+                  <div style="font-weight:600">{{ product.title }}</div>
+                  {% render 'price', product: product, card: true %}
+                </div>
+              </a>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+    <a class="link" style="margin-top:2.4rem" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&options%5Bprefix%5D=last">{{ 'search.view_all' | t: terms: predictive_search.terms }} {% render 'icon', name: 'arrow' %}</a>
+  {%- else -%}
+    <p class="subtle">{{ 'search.no_results' | t: terms: predictive_search.terms }}</p>
+  {%- endif -%}
+{%- endif -%}

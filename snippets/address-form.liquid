@@ -1,0 +1,24 @@
+<div class="form-grid form-grid--2">
+  <div class="field"><label for="AddrFirst-{{ prefix }}">{{ 'customer.first_name' | t }}</label><input class="input" id="AddrFirst-{{ prefix }}" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name"></div>
+  <div class="field"><label for="AddrLast-{{ prefix }}">{{ 'customer.last_name' | t }}</label><input class="input" id="AddrLast-{{ prefix }}" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name"></div>
+</div>
+<div class="field"><label for="AddrCompany-{{ prefix }}">{{ 'customer.addresses.company' | t }}</label><input class="input" id="AddrCompany-{{ prefix }}" name="address[company]" value="{{ form.company }}" autocomplete="organization"></div>
+<div class="field"><label for="AddrAddress1-{{ prefix }}">{{ 'customer.addresses.address1' | t }}</label><input class="input" id="AddrAddress1-{{ prefix }}" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1"></div>
+<div class="field"><label for="AddrAddress2-{{ prefix }}">{{ 'customer.addresses.address2' | t }}</label><input class="input" id="AddrAddress2-{{ prefix }}" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2"></div>
+<div class="form-grid form-grid--2">
+  <div class="field"><label for="AddrCity-{{ prefix }}">{{ 'customer.addresses.city' | t }}</label><input class="input" id="AddrCity-{{ prefix }}" name="address[city]" value="{{ form.city }}" autocomplete="address-level2"></div>
+  <div class="field"><label for="AddrZip-{{ prefix }}">{{ 'customer.addresses.zip' | t }}</label><input class="input" id="AddrZip-{{ prefix }}" name="address[zip]" value="{{ form.zip }}" autocomplete="postal-code"></div>
+</div>
+<div class="form-grid form-grid--2">
+  <div class="field">
+    <label for="AddrCountry-{{ prefix }}">{{ 'customer.addresses.country' | t }}</label>
+    <select class="select" id="AddrCountry-{{ prefix }}" name="address[country]" data-default="{{ form.country }}" data-address-country data-province-id="AddrProvince-{{ prefix }}" data-province-wrap="AddrProvinceWrap-{{ prefix }}" autocomplete="country">{{ all_country_option_tags }}</select>
+  </div>
+  <div class="field" id="AddrProvinceWrap-{{ prefix }}">
+    <label for="AddrProvince-{{ prefix }}">{{ 'customer.addresses.province' | t }}</label>
+    <select class="select" id="AddrProvince-{{ prefix }}" name="address[province]" data-default="{{ form.province }}" autocomplete="address-level1"></select>
+  </div>
+</div>
+<div class="field"><label for="AddrPhone-{{ prefix }}">{{ 'contact.phone' | t }}</label><input class="input" type="tel" id="AddrPhone-{{ prefix }}" name="address[phone]" value="{{ form.phone }}" autocomplete="tel"></div>
+<label class="checkbox" style="margin-bottom:2rem">{{ form.set_as_default_checkbox }} {{ 'customer.addresses.set_default' | t }}</label>
+<button class="btn" type="submit">{{ 'customer.addresses.save' | t }}</button>

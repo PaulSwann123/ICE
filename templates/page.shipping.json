@@ -1,0 +1,55 @@
+{
+  "sections": {
+    "main": {
+      "type": "policy-content",
+      "settings": {
+        "eyebrow": "Customer care",
+        "policy": "shipping",
+        "source": "policy"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Which countries do you ship to?",
+            "answer": "<p>[Placeholder] List the regions you ship to. Available destinations are also shown at checkout.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "How much does shipping cost?",
+            "answer": "<p>Shipping costs are calculated at checkout based on your address and the items in your cart.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Will I need to pay duties or taxes?",
+            "answer": "<p>[Placeholder] Explain how duties and import taxes are handled for international orders.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "settings": {
+        "eyebrow": "Shipping",
+        "heading": "Shipping questions",
+        "button_label": "Contact us",
+        "split": true,
+        "open_first": false,
+        "style": "surface"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "faq"
+  ]
+}

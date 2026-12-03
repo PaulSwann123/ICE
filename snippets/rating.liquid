@@ -1,0 +1,15 @@
+{%- comment -%}
+  Shows a genuine product rating from the standard reviews.rating metafield
+  (populated by Shopify-compatible review apps). Renders nothing if absent.
+{%- endcomment -%}
+{%- if product.metafields.reviews.rating.value != blank -%}
+  {%- liquid
+    assign rating = product.metafields.reviews.rating.value
+    assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+  -%}
+  <div class="rating">
+    <span class="rating__stars" style="--rating: {{ rating.rating }}; --rating-max: {{ rating.scale_max }};" aria-hidden="true">★★★★★</span>
+    <span class="visually-hidden">{{ 'products.product.rating' | t: rating: rating.rating, max: rating.scale_max }}</span>
+    {%- if rating_count > 0 -%}<span>({{ rating_count }})</span>{%- endif -%}
+  </div>
+{%- endif -%}

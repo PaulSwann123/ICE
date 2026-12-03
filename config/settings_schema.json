@@ -1,0 +1,94 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "ICE",
+    "theme_version": "1.0.0",
+    "theme_author": "ICE",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo image", "info": "Leave empty to use the ICE wordmark (your store name in text)." },
+      { "type": "range", "id": "logo_width", "min": 50, "max": 300, "step": 10, "unit": "px", "label": "Logo width", "default": 110 },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "32 × 32px PNG recommended." }
+    ]
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      { "type": "header", "content": "Brand palette" },
+      { "type": "color", "id": "color_ice", "label": "Ice blue (accent)", "default": "#9FDDF5" },
+      { "type": "color", "id": "color_ice_deep", "label": "Deep ice (links & focus)", "default": "#2F8FB8" },
+      { "type": "color", "id": "color_midnight", "label": "Midnight black", "default": "#070A10" },
+      { "type": "color", "id": "color_silver", "label": "Silver", "default": "#C5CCD4" },
+      { "type": "header", "content": "Page" },
+      { "type": "color", "id": "color_background", "label": "Background", "default": "#FFFFFF" },
+      { "type": "color", "id": "color_surface", "label": "Frost surface", "default": "#F3F7FA" },
+      { "type": "color", "id": "color_text", "label": "Text", "default": "#0B0F17" },
+      { "type": "color", "id": "color_sale", "label": "Sale price & badge", "default": "#2F8FB8" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      { "type": "font_picker", "id": "type_heading_font", "label": "Heading font", "default": "montserrat_n6" },
+      { "type": "font_picker", "id": "type_body_font", "label": "Body font", "default": "mona_sans_n4" },
+      { "type": "range", "id": "heading_scale", "min": 80, "max": 130, "step": 5, "unit": "%", "label": "Heading size", "default": 100 },
+      { "type": "checkbox", "id": "heading_uppercase", "label": "Uppercase headings", "default": false }
+    ]
+  },
+  {
+    "name": "Layout & style",
+    "settings": [
+      { "type": "range", "id": "page_width", "min": 1000, "max": 1800, "step": 20, "unit": "px", "label": "Page width", "default": 1440 },
+      { "type": "range", "id": "radius", "min": 0, "max": 32, "step": 2, "unit": "px", "label": "Card corner radius", "default": 18 },
+      { "type": "select", "id": "button_shape", "label": "Button shape", "default": "pill", "options": [
+        { "value": "pill", "label": "Pill" }, { "value": "rounded", "label": "Rounded" }, { "value": "square", "label": "Square" }
+      ] },
+      { "type": "checkbox", "id": "enable_frost", "label": "Enable frosted glass effects", "default": true, "info": "Translucent blurred surfaces on the header, drawers and cards." },
+      { "type": "checkbox", "id": "enable_reveal", "label": "Reveal sections on scroll", "default": true, "info": "Subtle fade-in. Automatically disabled for visitors who prefer reduced motion." }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      { "type": "select", "id": "card_image_ratio", "label": "Image ratio", "default": "portrait", "options": [
+        { "value": "square", "label": "Square" }, { "value": "portrait", "label": "Portrait" }, { "value": "natural", "label": "Adapt to image" }
+      ] },
+      { "type": "checkbox", "id": "card_show_secondary", "label": "Show second image on hover", "default": true },
+      { "type": "checkbox", "id": "card_show_vendor", "label": "Show vendor", "default": false },
+      { "type": "checkbox", "id": "card_quick_add", "label": "Enable quick add", "default": true },
+      { "type": "checkbox", "id": "card_show_rating", "label": "Show product rating", "default": true, "info": "Uses the reviews.rating metafield written by Shopify-compatible review apps. Nothing shows if no ratings exist." }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      { "type": "select", "id": "cart_type", "label": "Cart type", "default": "drawer", "options": [
+        { "value": "drawer", "label": "Drawer" }, { "value": "page", "label": "Page" }
+      ] },
+      { "type": "checkbox", "id": "cart_show_note", "label": "Enable order notes", "default": false },
+      { "type": "inline_richtext", "id": "cart_footer_text", "label": "Text under checkout button", "default": "Taxes and <a href=\"/policies/shipping-policy\">shipping</a> calculated at checkout." },
+      { "type": "collection", "id": "cart_empty_collection", "label": "Empty cart suggestion collection" }
+    ]
+  },
+  {
+    "name": "Search",
+    "settings": [
+      { "type": "checkbox", "id": "predictive_search", "label": "Enable search suggestions", "default": true }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      { "type": "text", "id": "social_instagram", "label": "Instagram", "info": "https://instagram.com/yourbrand" },
+      { "type": "text", "id": "social_tiktok", "label": "TikTok" },
+      { "type": "text", "id": "social_facebook", "label": "Facebook" },
+      { "type": "text", "id": "social_x", "label": "X (Twitter)" },
+      { "type": "text", "id": "social_youtube", "label": "YouTube" },
+      { "type": "text", "id": "social_pinterest", "label": "Pinterest" }
+    ]
+  }
+]
